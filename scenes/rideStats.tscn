@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c7us081kok2n7" path="res://scripts/rideStats.gd" id="1_ffh8t"]
 [ext_resource type="Texture2D" uid="uid://bro2me2842c7l" path="res://resources/gradiant.png" id="2_dvyv4"]
 [ext_resource type="PackedScene" uid="uid://dmukv733587xw" path="res://packedScenes/backButton.tscn" id="3_rahm2"]
+[ext_resource type="PackedScene" uid="uid://dn2tbrq2xqlqh" path="res://packedScenes/title.tscn" id="4_1r84q"]
 
 [node name="RideStats" type="Control" unique_id=1318491186]
 layout_mode = 3
@@ -27,15 +28,9 @@ texture = ExtResource("2_dvyv4")
 [node name="backButton" parent="." unique_id=52476638 instance=ExtResource("3_rahm2")]
 layout_mode = 1
 
-[node name="title" type="Label" parent="." unique_id=372283059]
+[node name="title" parent="." unique_id=840387242 instance=ExtResource("4_1r84q")]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.05
-anchor_right = 1.0
-anchor_bottom = 0.05
-theme_override_font_sizes/font_size = 50
 text = "Ride Stats"
-horizontal_alignment = 1
 
 [node name="queryRide" type="Button" parent="." unique_id=635111403]
 layout_mode = 1

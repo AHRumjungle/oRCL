@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dh5jtknl73f3"]
 
 [ext_resource type="Script" uid="uid://c1ghgtbfiqq7l" path="res://scripts/stats.gd" id="1_ehdl7"]
+[ext_resource type="PackedScene" uid="uid://dn2tbrq2xqlqh" path="res://packedScenes/title.tscn" id="2_lfxck"]
 [ext_resource type="Texture2D" uid="uid://bro2me2842c7l" path="res://resources/gradiant.png" id="2_o8ev2"]
 [ext_resource type="PackedScene" uid="uid://dmukv733587xw" path="res://packedScenes/backButton.tscn" id="3_s45by"]
 
@@ -12,16 +13,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ehdl7")
-
-[node name="title" type="Label" parent="." unique_id=456290917]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.05
-anchor_right = 1.0
-anchor_bottom = 0.05
-theme_override_font_sizes/font_size = 50
-text = "Stats"
-horizontal_alignment = 1
 
 [node name="statsLabel" type="Label" parent="." unique_id=1023975038]
 layout_mode = 1
@@ -37,6 +28,10 @@ Stats
 "
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="title" parent="." unique_id=840387242 instance=ExtResource("2_lfxck")]
+layout_mode = 1
+text = "Stats"
 
 [node name="bk" type="TextureRect" parent="." unique_id=1211833088]
 z_index = -1

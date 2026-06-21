@@ -10,7 +10,6 @@ func _ready() -> void:
 		$settingsWindow/changeDatabaseButton/FileDialog.root_subfolder = "/storage/emulated/0"
 		$settingsWindow/changeDatabaseButton/FileDialog.use_native_dialog = false
 	
-	refreshAllList()
 	
 	
 	#Return from scene check
@@ -36,26 +35,7 @@ func _ready() -> void:
 #
 
 func refreshAllList() -> void:
-	#Updates the contents of all dropdowns
-	
-	var counter = 0
-
-	
-	#TODO Replace with query search window
-	DB.db.query("SELECT RideRef.id, RideRef.name, Location.shortName AS shortLocName FROM RideRef INNER JOIN Location ON RideRef.location = Location.id LIMIT 10")
-	
-	
-	#Add Ride Location
-	$addRideWindow/addRideLoc.clear()
-	
-	DB.db.query("SELECT * FROM Location")
-	
-	counter = 0
-	for i in DB.db.query_result:
-		var name : String = str(DB.db.query_result[counter]["name"])
-		var id : int = DB.db.query_result[counter]["id"]
-		$addRideWindow/addRideLoc.add_item(name, id)
-		counter = counter + 1
+	printerr("Use of depricated function")
 	pass
 
 
@@ -111,69 +91,7 @@ func _on_log_ride_button_button_down() -> void:
 
 # Add ride
 func _on_add_ride_window_button_down() -> void:
-	$addRideWindow.visible = true
-	
-	#clear inputs
-	$addRideWindow/addRideName.clear()
-	$addRideWindow/addRideDes.clear()
-	$addRideWindow/addRideLoc.select(-1)
-	$addRideWindow/isCreditButton.button_pressed = 1
-	
-	#hide label
-	$addRideWindow/confLabel.visible = false
-	
-	#Enabel add button
-	$addRideWindow/addRideButton.disabled = false
-	pass
-
-
-func _on_add_ride_window_close_requested() -> void:
-	$addRideWindow.visible = false
-	pass 
-
-func _on_add_ride_button_button_down() -> void:
-	
-	var name : String = str($addRideWindow/addRideName.text)
-	var des : String = str($addRideWindow/addRideDes.text)
-	var locID : String = str($addRideWindow/addRideLoc.get_selected_id())
-	var isCredit : String
-	
-	if $addRideWindow/isCreditButton.button_pressed == true:
-		isCredit = "1"
-	else:
-		isCredit = "0"
-	
-	#print("ID: " + str($addRideWindow/addRideLoc.get_selected_id())) # Debug
-	
-	if name == "" or des == "" or locID == "-1":
-		print("ERR null input")
-		
-		$addRideWindow/confLabel.text = "Cannot Have Blank Inputs"
-		$addRideWindow/confLabel.visible = true
-		return
-	
-	var query : String = "INSERT INTO RideRef (\"name\", \"des\", \"location\", \"isCredit\") VALUES (\""+ name +"\", \""+ des +"\", "+ locID +","+ isCredit +")"
-	
-	if !DB.db.query(query):
-		print("ERR on add ride query")
-		
-		#update label
-		$addRideWindow/confLabel.text = "Error adding ride"
-		$addRideWindow/confLabel.visible = true
-	else:
-		#disable add button
-		$addRideWindow/addRideButton.disabled = true
-		
-		$addRideWindow/confLabel.text = "Added Ride to DB"
-		$addRideWindow/confLabel.visible = true
-		
-		refreshAllList()
-	pass
-
-func _on_back_button_button_down_ride_add_window() -> void:
-	$addRideWindow.visible = false
-	pass
-
+	get_tree().change_scene_to_file("res://scenes/addRide.tscn")
 
 
 #Add Location

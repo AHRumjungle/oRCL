@@ -82,7 +82,8 @@ func updatePage() -> void:
 	
 	while(true):
 		
-		if(DB.db.query_result.is_empty()):
+		
+		if(DB.db.query_result.is_empty() or len(DB.db.query_result) < rank):
 			$info.text = "No Data"
 			return
 		

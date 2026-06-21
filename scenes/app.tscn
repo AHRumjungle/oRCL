@@ -174,89 +174,6 @@ offset_left = -16.0
 offset_top = -16.0
 icon = ExtResource("3_5ian1")
 
-[node name="addRideWindow" type="Window" parent="." unique_id=1227241902]
-title = "Add Ride To DB"
-initial_position = 1
-size = Vector2i(400, 450)
-visible = false
-
-[node name="addRideName" type="TextEdit" parent="addRideWindow" unique_id=1537110270]
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.05
-anchor_right = 0.5
-anchor_bottom = 0.05
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 50.0
-placeholder_text = "Ride Name"
-
-[node name="addRideDes" type="TextEdit" parent="addRideWindow" unique_id=706522121]
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.2
-anchor_right = 0.5
-anchor_bottom = 0.3
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 50.0
-placeholder_text = "Ride Description"
-wrap_mode = 1
-
-[node name="addRideLoc" type="OptionButton" parent="addRideWindow" unique_id=195162103]
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.45
-anchor_right = 0.5
-anchor_bottom = 0.45
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 50.0
-alignment = 1
-text_overrun_behavior = 3
-
-[node name="addRideButton" type="Button" parent="addRideWindow" unique_id=1296748085]
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.7
-anchor_right = 0.5
-anchor_bottom = 0.7
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 50.0
-text = "Add Ride To DB"
-
-[node name="isCreditButton" type="CheckButton" parent="addRideWindow" unique_id=1882829436]
-anchors_preset = -1
-anchor_left = 0.2
-anchor_top = 0.6
-anchor_right = 0.2
-anchor_bottom = 0.6
-offset_right = 44.0
-offset_bottom = 24.0
-button_pressed = true
-text = "Count Ride in Credit Count"
-
-[node name="confLabel" type="Label" parent="addRideWindow" unique_id=484664910]
-anchors_preset = -1
-anchor_top = 0.9
-anchor_right = 1.0
-anchor_bottom = 0.95
-offset_left = -54.5
-offset_top = -11.5
-offset_right = 54.5
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "Confirm Label"
-horizontal_alignment = 1
-
-[node name="backButton" type="Button" parent="addRideWindow" unique_id=556562840]
-offset_right = 75.0
-offset_bottom = 40.0
-grow_horizontal = 0
-text = "Back"
-
 [node name="addLocationWindow" type="Window" parent="." unique_id=761312083]
 title = "Add Location"
 initial_position = 1
@@ -381,9 +298,6 @@ text = "Back"
 [connection signal="button_down" from="rideStatsButton" to="." method="_on_ride_stats_button_button_down"]
 [connection signal="button_down" from="queueTimerButton" to="." method="_on_queue_timer_button_button_down"]
 [connection signal="button_down" from="settingsButton" to="settingsWindow" method="_on_settings_button_button_down"]
-[connection signal="close_requested" from="addRideWindow" to="." method="_on_add_ride_window_close_requested"]
-[connection signal="button_down" from="addRideWindow/addRideButton" to="." method="_on_add_ride_button_button_down"]
-[connection signal="button_down" from="addRideWindow/backButton" to="." method="_on_back_button_button_down_ride_add_window"]
 [connection signal="close_requested" from="addLocationWindow" to="." method="_on_add_location_window_close_requested"]
 [connection signal="button_down" from="addLocationWindow/addLocationButton" to="." method="_on_add_location_button_button_down"]
 [connection signal="button_down" from="addLocationWindow/backButton" to="." method="_on_back_button_button_down_add_location"]

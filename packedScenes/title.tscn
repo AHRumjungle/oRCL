@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dn2tbrq2xqlqh"]
+
+[node name="title" type="Label" unique_id=840387242]
+anchors_preset = -1
+anchor_top = 0.05
+anchor_right = 1.0
+anchor_bottom = 0.05
+theme_override_font_sizes/font_size = 50
+text = "Title"
+horizontal_alignment = 1

@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://bkrhp48olxy5m"]
+
+[ext_resource type="PackedScene" uid="uid://bnewc34nhrf5v" path="res://packedScenes/bk.tscn" id="1_lp5f5"]
+[ext_resource type="Script" uid="uid://fyumqexw8s7y" path="res://scripts/add_ride.gd" id="1_mf580"]
+[ext_resource type="PackedScene" uid="uid://dmukv733587xw" path="res://packedScenes/backButton.tscn" id="2_ypskj"]
+[ext_resource type="PackedScene" uid="uid://dn2tbrq2xqlqh" path="res://packedScenes/title.tscn" id="3_ypskj"]
+
+[node name="AddRide" type="Control" unique_id=716279811]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mf580")
+
+[node name="bk" parent="." unique_id=1072395221 instance=ExtResource("1_lp5f5")]
+layout_mode = 1
+
+[node name="backButton" parent="." unique_id=52476638 instance=ExtResource("2_ypskj")]
+layout_mode = 1
+
+[node name="title" parent="." unique_id=840387242 instance=ExtResource("3_ypskj")]
+layout_mode = 1
+text = "Add Ride"
+
+[node name="addRideName" type="TextEdit" parent="." unique_id=685409852]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.125
+anchor_right = 0.5
+anchor_bottom = 0.125
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 50.0
+placeholder_text = "Ride Name"
+
+[node name="addRideDes" type="TextEdit" parent="." unique_id=348971393]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.2
+anchor_right = 0.5
+anchor_bottom = 0.3
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 50.0
+placeholder_text = "Ride Description"
+wrap_mode = 1
+
+[node name="addRideLoc" type="OptionButton" parent="." unique_id=1206105390]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.375
+anchor_right = 0.5
+anchor_bottom = 0.375
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 50.0
+alignment = 1
+text_overrun_behavior = 3
+search_bar_enabled = true
+
+[node name="addRideButton" type="Button" parent="." unique_id=1663534071]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 50.0
+text = "Add Ride To DB"
+
+[node name="isCreditButton" type="CheckButton" parent="." unique_id=1069131979]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.45
+anchor_right = 0.5
+anchor_bottom = 0.45
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+button_pressed = true
+text = "Count Ride in Credit Count"
+alignment = 1
+
+[node name="confLabel" type="Label" parent="." unique_id=1374342569]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.6
+anchor_right = 1.0
+anchor_bottom = 0.6
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Confirm Label"
+horizontal_alignment = 1
+
+[connection signal="button_down" from="addRideButton" to="." method="_on_add_ride_button_button_down"]

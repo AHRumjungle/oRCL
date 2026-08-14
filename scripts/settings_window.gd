@@ -1,5 +1,8 @@
 extends Window
 
+##
+## DEPRICATED, USE SETTINGS.GD WITH SCENE
+##
 
 func _ready() -> void:
 	

@@ -24,25 +24,26 @@ text = "Settings"
 [node name="bk" parent="." unique_id=1072395221 instance=ExtResource("2_6wm04")]
 layout_mode = 1
 
-[node name="noDBLabel" type="Label" parent="." unique_id=1853028728]
+[node name="feedBackLabel" type="Label" parent="." unique_id=1853028728]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.05
-anchor_top = 0.1
+anchor_top = 0.15
 anchor_right = 0.95
-anchor_bottom = 0.24
+anchor_bottom = 0.25
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
-text = "No database opened, 
-open or create a new database"
+theme_override_font_sizes/font_size = 24
+text = "Feedback Label
+Feedback Label"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=76035827]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.05
-anchor_top = 0.25
+anchor_top = 0.3
 anchor_right = 0.95
 anchor_bottom = 0.8
 offset_left = -20.0
@@ -76,12 +77,19 @@ Reseting the database will delete all data."
 dialog_autowrap = true
 
 [node name="CreateNewFileDialog" type="FileDialog" parent="." unique_id=409881223]
+oversampling_override = 1.0
+title = "Create a Database"
+initial_position = 1
+size = Vector2i(515, 360)
 access = 2
 filters = PackedStringArray("*.db")
 use_native_dialog = true
 
 [node name="OpenFileDialog" type="FileDialog" parent="." unique_id=1870279566]
-title = "Open a File"
+oversampling_override = 1.0
+title = "Open Database"
+initial_position = 1
+size = Vector2i(515, 360)
 file_mode = 0
 access = 2
 filters = PackedStringArray("*.db")

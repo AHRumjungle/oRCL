@@ -8,6 +8,8 @@ var saveFilePath : String = "res://databasePath.save"
 
 var appStart = true #For app start popups
 var noDB = false
+var isAndroid = false
+
 var persistant : Dictionary
 
 #region Scene File Vars
@@ -33,9 +35,10 @@ var LocationTable : String = "CREATE TABLE IF NOT EXISTS \"Location\" (\"id\"	IN
 func _ready() -> void:
 	
 	if OS.get_name() in ["Android"]:
-			databasePath = "/storage/emulated/0" 
-			saveFilePath = "user://databasePath.save" #Change res: to user: when exporting to android
-			OS.request_permissions()
+		isAndroid = true
+		databasePath = "/storage/emulated/0" 
+		saveFilePath = "user://databasePath.save" #Change res: to user: when exporting to android
+		OS.request_permissions()
 	
 	#Load Persistant Data
 	if FileAccess.file_exists(saveFilePath):

@@ -8,6 +8,7 @@
 
 #Binary Export Folder
 /Export/
+*.apk
 
 #Database Refrence
 *.sqbpro

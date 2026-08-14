@@ -24,6 +24,7 @@ func _ready() -> void:
 	if(len(DB.db.query_result) == 0):
 		$VBoxContainer/addRideLoc.add_item("NO LOCATIONS", 0)
 		$VBoxContainer/addRideLoc.disabled = true
+		$VBoxContainer/addRideButton.disabled = true
 	else:
 		for i in DB.db.query_result:
 			var locname : String = str(DB.db.query_result[counter]["name"])

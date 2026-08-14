@@ -228,6 +228,7 @@ grow_horizontal = 0
 text = "Back"
 
 [node name="settingsWindow" type="Window" parent="." unique_id=1043414746]
+oversampling_override = 1.0
 title = "Settings"
 initial_position = 1
 size = Vector2i(400, 400)
@@ -297,7 +298,7 @@ text = "Back"
 [connection signal="button_down" from="statsButton" to="." method="_on_stats_button_button_down"]
 [connection signal="button_down" from="rideStatsButton" to="." method="_on_ride_stats_button_button_down"]
 [connection signal="button_down" from="queueTimerButton" to="." method="_on_queue_timer_button_button_down"]
-[connection signal="button_down" from="settingsButton" to="settingsWindow" method="_on_settings_button_button_down"]
+[connection signal="button_down" from="settingsButton" to="." method="_on_settings_button_button_down"]
 [connection signal="close_requested" from="addLocationWindow" to="." method="_on_add_location_window_close_requested"]
 [connection signal="button_down" from="addLocationWindow/addLocationButton" to="." method="_on_add_location_button_button_down"]
 [connection signal="button_down" from="addLocationWindow/backButton" to="." method="_on_back_button_button_down_add_location"]

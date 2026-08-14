@@ -18,9 +18,10 @@ func updatePathLabel():
 #
 #
 
-func _on_settings_button_button_down() -> void:
-	self.visible = true
-	pass
+#DEFUNC
+#func _on_settings_button_button_down() -> void:
+#	self.visible = true
+#	pass
 
 func _on_settings_window_close_requested() -> void:
 	self.visible = false

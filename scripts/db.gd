@@ -7,6 +7,7 @@ var databasePath : String = "res://database.db" #Change res: to user: when expor
 var saveFilePath : String = "res://databasePath.save"
 
 var appStart = true #For app start popups
+var noDB = false
 var persistant : Dictionary
 
 #region Scene File Vars
@@ -16,6 +17,7 @@ const queryRideScene : NodePath = "res://scenes/queryRide.tscn"
 const queueTimerScene : NodePath = "res://scenes/queueTimer.tscn"
 const rideStatsScene : NodePath = "res://scenes/rideStats.tscn"
 const statsScene : NodePath = "res://scenes/stats.tscn"
+const settingsScene : NodePath = "res://scenes/settings.tscn"
 #endregion
 
 #DB Layout
@@ -55,16 +57,19 @@ func _ready() -> void:
 	DB.db = SQLite.new()
 	if(persistant.has("dbPath")):
 		databasePath = persistant["dbPath"]
+		noDB = false
+		
+		DB.db.path =  databasePath
+		
+		#Open DB
+		if !db.open_db():
+			printerr("ERR opening DB")
+			return
+	
+		initDB()
 	else:
-		print("No Saved Path, opening default path")
-	
-	DB.db.path =  databasePath
-	
-	#Open DB
-	if !db.open_db():
-		print("ERR opening DB")
-	
-	initDB()
+		print("No Saved Path, opening settings")
+		noDB = true
 	pass
 
 ####

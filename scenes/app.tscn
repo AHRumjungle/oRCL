@@ -174,59 +174,6 @@ offset_left = -16.0
 offset_top = -16.0
 icon = ExtResource("3_5ian1")
 
-[node name="addLocationWindow" type="Window" parent="." unique_id=761312083]
-title = "Add Location"
-initial_position = 1
-size = Vector2i(400, 400)
-visible = false
-
-[node name="addLocationFullName" type="TextEdit" parent="addLocationWindow" unique_id=1271357974]
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.05
-anchor_right = 0.5
-anchor_bottom = 0.05
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 50.0
-placeholder_text = "Location Full Name"
-
-[node name="addLocationShortName" type="TextEdit" parent="addLocationWindow" unique_id=2122435817]
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.25
-anchor_right = 0.5
-anchor_bottom = 0.25
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 50.0
-placeholder_text = "Location Short Name"
-
-[node name="addLocationButton" type="Button" parent="addLocationWindow" unique_id=1596654053]
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.45
-anchor_right = 0.5
-anchor_bottom = 0.45
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 50.0
-text = "Add Location to DB"
-
-[node name="confLabel" type="Label" parent="addLocationWindow" unique_id=125967878]
-anchors_preset = -1
-anchor_top = 0.65
-anchor_right = 1.0
-anchor_bottom = 0.65
-text = "Confirmation Label"
-horizontal_alignment = 1
-
-[node name="backButton" type="Button" parent="addLocationWindow" unique_id=497670025]
-offset_right = 75.0
-offset_bottom = 40.0
-grow_horizontal = 0
-text = "Back"
-
 [node name="settingsWindow" type="Window" parent="." unique_id=1043414746]
 oversampling_override = 1.0
 title = "Settings"
@@ -299,9 +246,6 @@ text = "Back"
 [connection signal="button_down" from="rideStatsButton" to="." method="_on_ride_stats_button_button_down"]
 [connection signal="button_down" from="queueTimerButton" to="." method="_on_queue_timer_button_button_down"]
 [connection signal="button_down" from="settingsButton" to="." method="_on_settings_button_button_down"]
-[connection signal="close_requested" from="addLocationWindow" to="." method="_on_add_location_window_close_requested"]
-[connection signal="button_down" from="addLocationWindow/addLocationButton" to="." method="_on_add_location_button_button_down"]
-[connection signal="button_down" from="addLocationWindow/backButton" to="." method="_on_back_button_button_down_add_location"]
 [connection signal="close_requested" from="settingsWindow" to="settingsWindow" method="_on_settings_window_close_requested"]
 [connection signal="button_down" from="settingsWindow/resetDatabaseButton" to="settingsWindow" method="_on_reset_database_button_button_down"]
 [connection signal="confirmed" from="settingsWindow/resetDatabaseButton/resetDbWindow" to="settingsWindow" method="_on_reset_db_window_confirmed"]

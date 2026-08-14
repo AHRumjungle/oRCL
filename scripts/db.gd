@@ -20,6 +20,7 @@ const queueTimerScene : NodePath = "res://scenes/queueTimer.tscn"
 const rideStatsScene : NodePath = "res://scenes/rideStats.tscn"
 const statsScene : NodePath = "res://scenes/stats.tscn"
 const settingsScene : NodePath = "res://scenes/settings.tscn"
+const addLocationScene : NodePath = "res://scenes/addLocation.tscn"
 #endregion
 
 #DB Layout

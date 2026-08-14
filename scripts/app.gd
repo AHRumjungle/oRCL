@@ -98,67 +98,8 @@ func _on_add_ride_window_button_down() -> void:
 
 #Add Location
 func _on_add_location_window_button_button_down() -> void:
-	#Rest input
-	$addLocationWindow/addLocationFullName.clear()
-	$addLocationWindow/addLocationShortName.clear()
-	
-	#Hide label
-	$addLocationWindow/confLabel.visible = false
-	
-	#re-enable add button
-	$addLocationWindow/addLocationButton.disabled = false
-	
-	$addLocationWindow.visible = true
-	pass
+	get_tree().change_scene_to_file(DB.addLocationScene)
 
-
-func _on_add_location_window_close_requested() -> void:
-	$addLocationWindow.visible = false
-	pass
-
-
-
-func _on_add_location_button_button_down() -> void:
-	#add location to DB
-	
-	#check for empty inputs
-	if $addLocationWindow/addLocationFullName.text == "" or $addLocationWindow/addLocationShortName.text == "":
-		print("ERR empty input")
-		$addLocationWindow/confLabel.text = "Cannot Have Blank Inputs"
-		$addLocationWindow/confLabel.visible = true
-		return
-	
-	
-	#cursed long query
-	var query : String = "INSERT INTO \"Location\" (\"name\", \"shortName\") VALUES (\""+ str($addLocationWindow/addLocationFullName.text) +"\", \"" + str($addLocationWindow/addLocationShortName.text) + "\");"
-	
-	if !DB.db.query(query):
-		print("ERR add location query")
-		
-		#update label
-		$addLocationWindow/confLabel.text = "Error Adding Location"
-		$addLocationWindow/confLabel.visible = true
-	else:
-		#update label
-		$addLocationWindow/confLabel.text = "Location Added"
-		$addLocationWindow/confLabel.visible = true
-	
-		#update options
-		refreshAllList()
-		
-		#disable add button
-		$addLocationWindow/addLocationButton.disabled = true
-	pass 
-
-
-func _on_back_button_button_down_add_location() -> void:
-	$addLocationWindow.visible = false
-	pass
-
-
-#
-#
-#
 
 func _on_browse_logs_button_button_down() -> void:
 	get_tree().change_scene_to_file(DB.browseLogScene)

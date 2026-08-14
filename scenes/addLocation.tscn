@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dbanirh4vlegg"]
+
+[ext_resource type="PackedScene" uid="uid://bnewc34nhrf5v" path="res://packedScenes/bk.tscn" id="1_65ymd"]
+[ext_resource type="Script" uid="uid://c8h31ip2arhch" path="res://scripts/add_location.gd" id="1_71pes"]
+[ext_resource type="PackedScene" uid="uid://dmukv733587xw" path="res://packedScenes/backButton.tscn" id="2_71pes"]
+[ext_resource type="PackedScene" uid="uid://dn2tbrq2xqlqh" path="res://packedScenes/title.tscn" id="3_dfwwr"]
+
+[node name="AddLocation" type="Control" unique_id=1843232255]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_71pes")
+
+[node name="bk" parent="." unique_id=1072395221 instance=ExtResource("1_65ymd")]
+layout_mode = 1
+
+[node name="backButton" parent="." unique_id=52476638 instance=ExtResource("2_71pes")]
+layout_mode = 1
+
+[node name="title" parent="." unique_id=840387242 instance=ExtResource("3_dfwwr")]
+layout_mode = 1
+text = "Add Location"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=875489637]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.2
+anchor_right = 0.8
+anchor_bottom = 0.8
+offset_left = -50.0
+offset_right = 50.0
+offset_bottom = 42.0
+grow_horizontal = 2
+theme_override_constants/separation = 16
+
+[node name="locName" type="LineEdit" parent="VBoxContainer" unique_id=1367871011]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Location Name"
+alignment = 1
+
+[node name="locShort" type="LineEdit" parent="VBoxContainer" unique_id=1488483245]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Location Short Name"
+alignment = 1
+
+[node name="addLocButton" type="Button" parent="VBoxContainer" unique_id=1038801454]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Add Location To DB"
+
+[node name="feedbackLabel" type="Label" parent="VBoxContainer" unique_id=706983891]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Feed back Feed back
+Feed back Feed back"
+horizontal_alignment = 1
+
+[connection signal="button_down" from="VBoxContainer/addLocButton" to="." method="_on_add_loc_button_button_down"]

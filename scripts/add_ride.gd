@@ -4,7 +4,7 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	$confLabel.visible = false
+	$VBoxContainer/confLabel.visible = false
 	
 	#Ported but wtf did this first query do??
 	DB.db.query("
@@ -15,35 +15,40 @@ func _ready() -> void:
 	ON RideRef.location = Location.id LIMIT 10")
 	
 	#Add Ride Location
-	$addRideLoc.clear()
+	$VBoxContainer/addRideLoc.clear()
 	
 	DB.db.query("SELECT * FROM Location")
 	
 	var counter = 0
-	for i in DB.db.query_result:
-		var locname : String = str(DB.db.query_result[counter]["name"])
-		var id : int = DB.db.query_result[counter]["id"]
-		$addRideLoc.add_item(locname, id)
-		counter = counter + 1
+	
+	if(len(DB.db.query_result) == 0):
+		$VBoxContainer/addRideLoc.add_item("NO LOCATIONS", 0)
+		$VBoxContainer/addRideLoc.disabled = true
+	else:
+		for i in DB.db.query_result:
+			var locname : String = str(DB.db.query_result[counter]["name"])
+			var id : int = DB.db.query_result[counter]["id"]
+			$VBoxContainer/addRideLoc.add_item(locname, id)
+			counter = counter + 1
 
 ####
 
 func feedBackLabel(text : String, c : Color) -> void:
-	if $confLabel.visible == false: $confLabel.visible = true
+	if $VBoxContainer/confLabel.visible == false: $VBoxContainer/confLabel.visible = true
 	
 	
-	$confLabel.text = text
-	$confLabel.add_theme_color_override("font_color", c)
+	$VBoxContainer/confLabel.text = text
+	$VBoxContainer/confLabel.add_theme_color_override("font_color", c)
 	
 ####
 
 func _on_add_ride_button_button_down() -> void:
-	var ridename : String = str($addRideName.text)
-	var des : String = str($addRideDes.text)
-	var locID : String = str($addRideLoc.get_selected_id())
+	var ridename : String = str($VBoxContainer/addRideName.text)
+	var des : String = str($VBoxContainer/addRideDes.text)
+	var locID : String = str($VBoxContainer/addRideLoc.get_selected_id())
 	var isCredit : String
 	
-	if $isCreditButton.button_pressed == true:
+	if $VBoxContainer/isCreditButton.button_pressed == true:
 		isCredit = "1"
 	else:
 		isCredit = "0"
@@ -69,7 +74,11 @@ func _on_add_ride_button_button_down() -> void:
 		feedBackLabel("Error adding ride", Color.RED)
 	else:
 		#disable add button
-		$addRideButton.disabled = true
+		$VBoxContainer/addRideButton.disabled = true
+		$VBoxContainer/addRideName.editable = false
+		$VBoxContainer/addRideDes.editable = false
+		$VBoxContainer/addRideLoc.disabled = true
+		$VBoxContainer/isCreditButton.disabled = true
 		
 		feedBackLabel("Added Ride to DB", Color.GREEN)
 		

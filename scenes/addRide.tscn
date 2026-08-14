@@ -24,80 +24,55 @@ layout_mode = 1
 layout_mode = 1
 text = "Add Ride"
 
-[node name="addRideName" type="TextEdit" parent="." unique_id=685409852]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=905728485]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.125
-anchor_right = 0.5
-anchor_bottom = 0.125
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 50.0
-placeholder_text = "Ride Name"
-
-[node name="addRideDes" type="TextEdit" parent="." unique_id=348971393]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
+anchor_left = 0.2
 anchor_top = 0.2
-anchor_right = 0.5
-anchor_bottom = 0.3
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 50.0
+anchor_right = 0.8
+anchor_bottom = 0.8
+grow_horizontal = 2
+theme_override_constants/separation = 16
+
+[node name="addRideName" type="LineEdit" parent="VBoxContainer" unique_id=1289810359]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Ride Name"
+alignment = 1
+
+[node name="addRideDes" type="TextEdit" parent="VBoxContainer" unique_id=348971393]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
 placeholder_text = "Ride Description"
 wrap_mode = 1
 
-[node name="addRideLoc" type="OptionButton" parent="." unique_id=1206105390]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.375
-anchor_right = 0.5
-anchor_bottom = 0.375
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 50.0
+[node name="addRideLoc" type="OptionButton" parent="VBoxContainer" unique_id=1206105390]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
 alignment = 1
 text_overrun_behavior = 3
 search_bar_enabled = true
 
-[node name="addRideButton" type="Button" parent="." unique_id=1663534071]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 50.0
+[node name="addRideButton" type="Button" parent="VBoxContainer" unique_id=1663534071]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Add Ride To DB"
 
-[node name="isCreditButton" type="CheckButton" parent="." unique_id=1069131979]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.45
-anchor_right = 0.5
-anchor_bottom = 0.45
-grow_horizontal = 2
+[node name="isCreditButton" type="CheckButton" parent="VBoxContainer" unique_id=1069131979]
+layout_mode = 2
 theme_override_font_sizes/font_size = 24
 button_pressed = true
 text = "Count Ride in Credit Count"
 alignment = 1
 
-[node name="confLabel" type="Label" parent="." unique_id=1374342569]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.6
-anchor_right = 1.0
-anchor_bottom = 0.6
-grow_horizontal = 2
-grow_vertical = 2
+[node name="confLabel" type="Label" parent="VBoxContainer" unique_id=1374342569]
+layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Confirm Label"
 horizontal_alignment = 1
 
-[connection signal="button_down" from="addRideButton" to="." method="_on_add_ride_button_button_down"]
+[connection signal="button_down" from="VBoxContainer/addRideButton" to="." method="_on_add_ride_button_button_down"]

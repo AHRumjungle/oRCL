@@ -46,7 +46,7 @@ func _on_log_ride_button_button_down() -> void:
 	
 	var rideID : String = str(selectRideForLog)
 	var date : String = Time.get_datetime_string_from_system()
-	var note : String = str($logNotes.text)
+	var note : String = DB.sterilizeStringForQuery(str($logNotes.text))
 	
 	#A option of `-1` is none
 	if rideID == "-1" or date == "":

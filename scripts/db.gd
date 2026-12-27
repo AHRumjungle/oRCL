@@ -12,6 +12,9 @@ var isAndroid = false
 
 var persistant : Dictionary
 
+var localPersistance : Dictionary
+#For between scene data
+
 #region Scene File Vars
 const appScene : NodePath = "res://scenes/app.tscn"
 const browseLogScene : NodePath = "res://scenes/browseLog.tscn"
@@ -122,3 +125,14 @@ func saveDBPath(path : String):
 	
 	savePersistantFile()
 	pass
+
+###
+
+## Removes any possibilty for the string to escape into the SQL query. (Prevents accidental injection)
+func sterilizeStringForQuery(s : String) -> String:
+	
+	var removeEscpaeChar = s.replace("\\", "")
+	
+	var quoteFix = removeEscpaeChar.replace("\"", "\'")
+	
+	return quoteFix

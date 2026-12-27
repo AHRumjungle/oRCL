@@ -1,29 +1,73 @@
 extends Control
 
 var logID : int
+var newRideID : int
+var DT : Dictionary #Date and time from the log
+
+@onready var queryRide = $VBoxContainer/queryRide
+@onready var logNotes = $VBoxContainer/logNotes
+@onready var saveLog = $VBoxContainer/saveLog
+@onready var monthSel = $VBoxContainer/HBoxContainer/month
+@onready var daySel = $VBoxContainer/HBoxContainer/day
+@onready var hourSel = $VBoxContainer/HBoxContainer/hour
+@onready var minuteSel = $VBoxContainer/HBoxContainer/minute
 
 func _ready() -> void:
 	
-	#Do stuff if the functionScene return is not empty
-	if(FS.returnDict.has("logID")):
+	#Hide feedback label
+	$feedbackLabel.visible = false
+	
+	#Do stuff if the log functionScene return is not empty
+	if(FS.returnDict.has("logID") || DB.localPersistance.has("logID")):
 		
-		$logNotes.editable = true
-		$saveLog.disabled = false
+		enableDisableFields(true)
+		
+		#Check if rideSelect function scene
+		if(FS.returnDict.has("rideID")):
+			newRideID = FS.returnDict["rideID"]
+		else:
+			newRideID = -1
 		
 		handleReturnData()
 		
 	else:
 		logID = -1
 		
-		$logNotes.editable = false
-		$saveLog.disabled = true
+		enableDisableFields(false)
 		
 		$queryLog.text = "No Log Selected"
 
 ####
 
+func enableDisableFields(toggle : bool):
+	if(toggle):
+		#Can Edit
+		logNotes.editable = true
+		saveLog.disabled = false
+		queryRide.disabled = false
+		monthSel.disabled = false
+		daySel.editable = true
+		hourSel.editable = true
+		minuteSel.editable = true
+	else:
+		#Can NOT edit
+		logNotes.editable = false
+		saveLog.disabled = true
+		queryRide.disabled = true
+		monthSel.disabled = true
+		daySel.editable = false
+		hourSel.editable = false
+		minuteSel.editable = false
+
+###
+
 func handleReturnData () -> void:
-	logID = FS.returnDict["logID"]
+	
+	if(FS.returnDict.has("logID")):
+		logID = FS.returnDict["logID"]
+	elif(DB.localPersistance.has("logID")):
+		logID = DB.localPersistance["logID"]
+		DB.localPersistance.erase("logID")
 	
 	
 	#Add ride name to logID button
@@ -42,11 +86,35 @@ func handleReturnData () -> void:
 	
 	var returnD = DB.db.query_result[0]
 	
-	var DT = Time.get_datetime_dict_from_datetime_string(returnD["date"], false)
+	DT = Time.get_datetime_dict_from_datetime_string(returnD["date"], false)
 		
 	var dateText =  str(DT["month"]) + "/" + str(DT["day"]) + "/" + str(DT["year"])
 		
 	$queryLog.text =  returnD["name"] + " | " + returnD["loc"] + " | " + dateText
+
+	#Update Date/Time Feilds
+	
+	monthSel.select(DT["month"])
+	daySel.value = DT["day"]
+	hourSel.value = DT["hour"]
+	minuteSel.value = DT["minute"]
+	
+
+	#Also change queryRideButton name
+	if(newRideID != -1):
+		
+		query = "
+			SELECT RideRef.name AS name FROM RideRef
+			WHERE RideRef.id = %f
+		" % newRideID
+		
+		if(!DB.db.query(query)):
+			printerr("ERR on ride ID name query")
+			return
+		
+		queryRide.text = DB.db.query_result[0]["name"]
+	else:
+		queryRide.text = returnD["name"]
 
 	#Retrive Log Data as object
 	
@@ -59,40 +127,86 @@ func handleReturnData () -> void:
 		WHERE RCLog.id = %f
 		LIMIT 1
 	" % (logID)
-
+	
 	if(!DB.db.query(query)):
 		printerr("ERR on RCLog data query")
 		return
-
+	
 	if(DB.db.query_result.size() != 1):
 		printerr("ERR on query return of size 0 on known log")
 		return
-
+	
 	returnD = DB.db.query_result[0]
-
-	$logNotes.text = returnD["note"]
+	
+	logNotes.text = returnD["note"]
+	
+	#Remove return data. Good practice
+	FS.returnDict.clear()
 
 ####
 
 func _on_query_log_button_down() -> void:
 	FS.functionScene(DB.queryLogScene)
 
+####
 
 func _on_save_log_button_down() -> void:
 	
-	var newNote = $logNotes.text
+	var newNote = DB.sterilizeStringForQuery(logNotes.text) 
+	
 	
 	print("Saving Log ID " + str(logID) + " With Note: " + newNote + "\n")
 	
-	var query = "
-	UPDATE RCLog
-	SET note = \"{0}\"
-	WHERE id = {1}
-	".format([newNote, str(logID)])
+	var newTime : Dictionary = DT
+	
+	newTime["month"] = monthSel.selected
+	newTime["day"] = daySel.value
+	newTime["hour"] = hourSel.value
+	newTime["minute"] = minuteSel.value
+	
+	var timeString = Time.get_datetime_string_from_datetime_dict(newTime, false)
+	
+	
+	var query : String
+	
+	if(newRideID == -1):
+		query = "
+			UPDATE RCLog
+			SET 
+				note = \"{0}\",
+				date = \"{1}\"
+			WHERE id = {2}
+		".format([newNote, timeString, str(logID)])
+	else:
+		
+		print("Saving with new RideID: " + str(newRideID))
+		
+		query = "
+			UPDATE RCLog
+			SET
+				note = \"{0}\",
+				date = \"{1}\",
+				rideID = {2}
+			WHERE id = {3}
+		".format([newNote, timeString, str(newRideID), str(logID)])
+		
 	
 	if(!DB.db.query(query)):
 		printerr("ERR on edit existing log query")
+		
+		$feedbackLabel.visible = true
+		$feedbackLabel.add_theme_color_override("font_color", Color(255,0,0))
+		$feedbackLabel.text = "ERR on edit existing log query"
+		
 		return
 	else:
-		$logNotes.editable = false
-		$saveLog.disabled = true
+		enableDisableFields(false)
+		
+		$feedbackLabel.visible = true
+		$feedbackLabel.add_theme_color_override("font_color", Color(0,255,0))
+		$feedbackLabel.text = "Log Saved Successfully"
+
+
+func _on_query_ride_button_down() -> void:
+	DB.localPersistance["logID"] = logID
+	FS.functionScene(DB.queryRideScene)

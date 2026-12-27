@@ -94,11 +94,12 @@ theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_i6b3q")
 theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_e1bav")
 theme_override_styles/tab_selected = SubResource("StyleBoxFlat_lj0mc")
 tab_alignment = 1
-current_tab = 0
+current_tab = 1
 tab_0/title = "Stats"
 tab_1/title = "Control"
 
 [node name="stats" type="VBoxContainer" parent="TabContainer" unique_id=1423210254]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = "Stats"
@@ -142,14 +143,13 @@ text = "Queue Exit:"
 horizontal_alignment = 1
 
 [node name="postedDelta" type="Label" parent="TabContainer/stats/extraPostQueue" unique_id=1906594512]
-visible = false
 layout_mode = 2
 text = "Delta Time:"
 horizontal_alignment = 1
 
 [node name="control" type="VBoxContainer" parent="TabContainer" unique_id=1657736792]
-visible = false
 layout_mode = 2
+theme_override_constants/separation = 8
 metadata/_tab_index = 1
 metadata/_tab_name = "Control"
 

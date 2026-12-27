@@ -34,6 +34,7 @@ func _ready() -> void:
 	if DB.persistant.has(stateKey):
 		
 		updateTimeWaitedColor(timeWaitedColorState[int(DB.persistant[stateKey])])
+		updateControlButtons()
 		
 		if(DB.persistant[stateKey] == 0):
 			queueStats()
@@ -56,7 +57,7 @@ func _ready() -> void:
 func updateTime():
 	#print("UPDATE!")
 	
-	var state = DB.persistant[stateKey]
+	var _state = DB.persistant[stateKey]
 	
 	var currentTime = Time.get_datetime_dict_from_system()
 	var startTime = Time.get_datetime_dict_from_datetime_string(DB.persistant[DTKey], false)
@@ -144,7 +145,7 @@ func queueStats() -> void:
 		$TabContainer/stats/timeWaitedPanel/timeWaited.text = "Waited: n/a"
 		$TabContainer/stats/queueEnterTime.text = "Queue Enter:"
 		$TabContainer/stats/queuePostedTime.text = "Posted Wait Time:"
-		$TabContainer/stats/queueETA.text = "ETA:"
+		$TabContainer/stats/queueETA.text = "ETA: N/A"
 	elif(state == 1):
 		$TabContainer/stats/queueEnterTime.text = convertTimeStringToHMS(DB.persistant[DTKey], "Queue Enter: ", "hm")
 
@@ -174,6 +175,20 @@ func queueStats() -> void:
 		
 		$TabContainer/stats/extraPostQueue.visible = true
 		$TabContainer/stats/extraPostQueue/queueEndTime.text = convertTimeStringToHMS(end, "Queue Exit: ", "hm")
+		
+		if(DB.persistant.has(PKey)):
+			var complement = {}
+			
+			complement["hour"] = -int(DB.persistant[PKey] / 60)
+			complement["minute"] = -(int(DB.persistant[PKey]) % 60)
+			complement["second"] = 0
+			var eta = timeDicDiff(start, complement)
+			var postedDelta = timeDicDiff(eta, end)
+			
+			$TabContainer/stats/extraPostQueue/postedDelta.visible = true
+			$TabContainer/stats/extraPostQueue/postedDelta.text = convertTimeStringToHMS(postedDelta, "Posted Delta: ", "hm")
+		else:
+			$TabContainer/stats/extraPostQueue/postedDelta.visible = false
 		
 
 ####
@@ -235,3 +250,46 @@ func _on_set_posted_time_button_down() -> void:
 	DB.savePersistantFile()
 	
 	_ready()
+	
+	####
+	
+func updateControlButtons() -> void:
+	
+	var state
+	
+	if(DB.persistant.has(stateKey)):
+		state = DB.persistant[stateKey]
+	else:
+		return
+		#Don't think it is possible to get here
+	
+	
+	if(state == 0):
+		#Idle - Not in queue
+		$TabContainer/control/startQueueButton.disabled = false
+		$TabContainer/control/endQueueButton.disabled = true
+		
+		$TabContainer/control/setPostedTime.disabled = true
+		$TabContainer/control/postedTimeInput.editable = false
+		
+		$TabContainer/control/resetQueue.disabled = true
+	
+	elif(state == 1):
+		#State 1: Timing- In queue
+		$TabContainer/control/startQueueButton.disabled = true
+		$TabContainer/control/endQueueButton.disabled = false
+		
+		$TabContainer/control/setPostedTime.disabled = false
+		$TabContainer/control/postedTimeInput.editable = true
+		
+		$TabContainer/control/resetQueue.disabled = true
+	elif(state == 2):
+		#State 2: Timer end, show stats
+		$TabContainer/control/startQueueButton.disabled = true
+		$TabContainer/control/endQueueButton.disabled = true
+		
+		$TabContainer/control/setPostedTime.disabled = true
+		$TabContainer/control/postedTimeInput.editable = false
+		
+		$TabContainer/control/resetQueue.disabled = false
+	pass

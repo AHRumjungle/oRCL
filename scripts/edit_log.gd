@@ -104,7 +104,11 @@ func handleReturnData () -> void:
 	if(newRideID != -1):
 		
 		query = "
-			SELECT RideRef.name AS name FROM RideRef
+			SELECT 
+				RideRef.name AS name,
+				Location.shortName AS loc
+			FROM RideRef
+			INNER JOIN Location ON RideRef.location = Location.id
 			WHERE RideRef.id = %f
 		" % newRideID
 		
@@ -112,9 +116,9 @@ func handleReturnData () -> void:
 			printerr("ERR on ride ID name query")
 			return
 		
-		queryRide.text = DB.db.query_result[0]["name"]
+		queryRide.text = DB.db.query_result[0]["name"] + " | " + DB.db.query_result[0]["loc"]
 	else:
-		queryRide.text = returnD["name"]
+		queryRide.text = returnD["name"] + " | " + returnD["loc"]
 
 	#Retrive Log Data as object
 	

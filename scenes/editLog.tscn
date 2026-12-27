@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cdd4i5f66sn5u"]
+
+[ext_resource type="PackedScene" uid="uid://bnewc34nhrf5v" path="res://packedScenes/bk.tscn" id="1_5p2ys"]
+[ext_resource type="Script" uid="uid://bwi8lugj4rwls" path="res://scripts/edit_log.gd" id="1_uj28c"]
+[ext_resource type="PackedScene" uid="uid://dn2tbrq2xqlqh" path="res://packedScenes/title.tscn" id="2_uj28c"]
+[ext_resource type="PackedScene" uid="uid://dmukv733587xw" path="res://packedScenes/backButton.tscn" id="3_kqtpk"]
+
+[node name="EditLog" type="Control" unique_id=1926314372]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uj28c")
+
+[node name="bk" parent="." unique_id=1072395221 instance=ExtResource("1_5p2ys")]
+layout_mode = 1
+
+[node name="title" parent="." unique_id=840387242 instance=ExtResource("2_uj28c")]
+layout_mode = 1
+text = "Edit Log"
+
+[node name="backButton" parent="." unique_id=52476638 instance=ExtResource("3_kqtpk")]
+layout_mode = 1
+
+[node name="queryLog" type="Button" parent="." unique_id=2093697198]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.15
+anchor_right = 0.85
+anchor_bottom = 0.15
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 20
+text = "No Log Selected"
+text_overrun_behavior = 3
+clip_text = true
+
+[node name="logNotes" type="TextEdit" parent="." unique_id=1617061647]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.35
+anchor_right = 0.5
+anchor_bottom = 0.75
+offset_left = -125.0
+offset_right = 125.0
+theme_override_font_sizes/font_size = 20
+placeholder_text = "Notes"
+editable = false
+wrap_mode = 1
+
+[node name="saveLog" type="Button" parent="." unique_id=2062514969]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.8
+anchor_right = 0.85
+anchor_bottom = 0.8
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 20
+disabled = true
+text = "Save Log"
+text_overrun_behavior = 3
+clip_text = true
+
+[connection signal="button_down" from="queryLog" to="." method="_on_query_log_button_down"]
+[connection signal="button_down" from="saveLog" to="." method="_on_save_log_button_down"]

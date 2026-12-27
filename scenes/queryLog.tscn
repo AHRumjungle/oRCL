@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dcjhxufi11uws"]
+
+[ext_resource type="Script" uid="uid://d05jo0yln4fe2" path="res://scripts/query_log.gd" id="1_7ovh7"]
+[ext_resource type="PackedScene" uid="uid://bnewc34nhrf5v" path="res://packedScenes/bk.tscn" id="1_fc7kq"]
+[ext_resource type="PackedScene" uid="uid://dn2tbrq2xqlqh" path="res://packedScenes/title.tscn" id="3_ts72v"]
+
+[node name="QueryLog" type="Control" unique_id=1670545528]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7ovh7")
+
+[node name="bk" parent="." unique_id=1072395221 instance=ExtResource("1_fc7kq")]
+layout_mode = 0
+anchors_preset = 0
+
+[node name="title" parent="." unique_id=840387242 instance=ExtResource("3_ts72v")]
+layout_mode = 1
+offset_bottom = 58.0
+text = "Select A Log"
+
+[node name="backButtonFS" type="Button" parent="." unique_id=1575102525]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.01
+anchor_top = 0.05
+anchor_right = 0.01
+anchor_bottom = 0.05
+offset_right = 100.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 25
+text = "Back"
+
+[node name="itemList" type="ItemList" parent="." unique_id=1583440197]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.2
+anchor_right = 0.9
+anchor_bottom = 0.95
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 25
+
+[node name="searchText" type="LineEdit" parent="." unique_id=519544225]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.125
+anchor_right = 0.5
+anchor_bottom = 0.125
+offset_left = -150.0
+offset_right = 150.0
+offset_bottom = 50.0
+grow_horizontal = 2
+tooltip_text = "Use \"-\" instead of \"/\" when searching dates"
+theme_override_font_sizes/font_size = 20
+placeholder_text = "Search Logs"
+alignment = 1
+
+[node name="searchButton" type="Button" parent="." unique_id=419763045]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.99
+anchor_top = 0.05
+anchor_right = 0.99
+anchor_bottom = 0.05
+offset_left = -100.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 25
+text = "Search
+"
+
+[connection signal="button_down" from="backButtonFS" to="." method="_on_back_button_fs_button_down"]
+[connection signal="item_clicked" from="itemList" to="." method="_on_item_list_item_clicked"]
+[connection signal="button_down" from="searchButton" to="." method="_on_search_button_button_down"]

@@ -163,6 +163,17 @@ offset_right = 100.0
 offset_bottom = 50.0
 text = "Queue Timer"
 
+[node name="editLogButton" type="Button" parent="." unique_id=969572248]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.45
+anchor_right = 0.05
+anchor_bottom = 0.45
+offset_right = 100.0
+offset_bottom = 50.0
+text = "Edit Logs"
+
 [node name="settingsButton" type="Button" parent="." unique_id=929852155]
 layout_mode = 1
 anchors_preset = -1
@@ -245,6 +256,7 @@ text = "Back"
 [connection signal="button_down" from="statsButton" to="." method="_on_stats_button_button_down"]
 [connection signal="button_down" from="rideStatsButton" to="." method="_on_ride_stats_button_button_down"]
 [connection signal="button_down" from="queueTimerButton" to="." method="_on_queue_timer_button_button_down"]
+[connection signal="button_down" from="editLogButton" to="." method="_on_edit_log_button_button_down"]
 [connection signal="button_down" from="settingsButton" to="." method="_on_settings_button_button_down"]
 [connection signal="close_requested" from="settingsWindow" to="settingsWindow" method="_on_settings_window_close_requested"]
 [connection signal="button_down" from="settingsWindow/resetDatabaseButton" to="settingsWindow" method="_on_reset_database_button_button_down"]

@@ -160,3 +160,7 @@ func _on_queue_timer_button_button_down() -> void:
 
 func _on_settings_button_button_down() -> void:
 	get_tree().change_scene_to_file(DB.settingsScene)
+
+
+func _on_edit_log_button_button_down() -> void:
+	get_tree().change_scene_to_file(DB.editLogScene)

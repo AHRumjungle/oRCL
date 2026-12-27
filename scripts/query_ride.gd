@@ -1,6 +1,6 @@
 extends Control
 
-#Is a 'function scene' Works with the function scene manager and acts like a function
+
 
 var itemListRef = []
 

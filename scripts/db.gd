@@ -21,6 +21,8 @@ const rideStatsScene : NodePath = "res://scenes/rideStats.tscn"
 const statsScene : NodePath = "res://scenes/stats.tscn"
 const settingsScene : NodePath = "res://scenes/settings.tscn"
 const addLocationScene : NodePath = "res://scenes/addLocation.tscn"
+const editLogScene : NodePath = "res://scenes/editLog.tscn"
+const queryLogScene : NodePath = "res://scenes/queryLog.tscn"
 #endregion
 
 #DB Layout

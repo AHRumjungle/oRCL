@@ -26,6 +26,10 @@ func _on_add_loc_button_button_down() -> void:
 		$VBoxContainer/locName.editable = false
 		$VBoxContainer/locShort.editable = false
 		feedBackLabel("Location Added", Color.GREEN)
+		
+		#Save Database if Android
+		if(DB.isAndroid):
+			DB.saveToSAF()
 
 func feedBackLabel(text : String, c : Color) -> void:
 	if $VBoxContainer/feedbackLabel.visible == false: $VBoxContainer/feedbackLabel.visible = true

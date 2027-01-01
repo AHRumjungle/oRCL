@@ -162,11 +162,12 @@ ORDER BY
 	if(DB.db.query(marathonCalcuationQuery)):
 		
 		var marithonTable = DB.db.query_result
-		var longest = marithonTable[0]
+		
 		
 		if(len(marithonTable) == 0):
 			text += "No Marathons in Database"
 		else:
+			var longest = marithonTable[0]
 			text += "Longest Marathon:\n"
 			text += longest["rideName"] + "\n"
 			text += str(longest["marathonCount"]) + " Rides\n"

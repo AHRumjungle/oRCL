@@ -25,7 +25,10 @@ func _ready() -> void:
 	#Have the Feedback Label show the DB path only for the first run
 	if DB.appStart == true:
 		$feedbackLabel.add_theme_color_override("font_color", Color(0,255,0))
-		$feedbackLabel.text = "Opened DB: " + DB.databasePath
+		if(DB.isAndroid):
+			$feedbackLabel.text = "Opened DB: " + DB.uriPath
+		else:
+			$feedbackLabel.text = "Opened DB: " + DB.databasePath
 		$feedbackLabel.visible = true
 		$feedbackLabel/timer.start()
 	
@@ -82,6 +85,10 @@ func _on_log_ride_button_button_down() -> void:
 		$feedbackLabel.text = "Logged Ride"
 		$feedbackLabel.visible = true
 		$feedbackLabel/timer.start()
+		
+		#Save Database if Android
+		if(DB.isAndroid):
+			DB.saveToSAF()
 	
 	pass 
 

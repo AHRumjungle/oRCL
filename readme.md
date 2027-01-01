@@ -5,4 +5,4 @@
 A simple logging app to log the rollercoasters and rides you have been on
 
 ## Android Disclamer
-Currently, the app requests the manage external storage permission to access the user's database file. SAF is planned.
+App now use SAF for Android. No external permissions required! SAF is still WIP for bugs and stuff. Always backup your database regularly!

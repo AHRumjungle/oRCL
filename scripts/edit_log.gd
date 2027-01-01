@@ -212,18 +212,28 @@ func _on_save_log_button_down() -> void:
 		$feedbackLabel.visible = true
 		$feedbackLabel.add_theme_color_override("font_color", Color(0,255,0))
 		$feedbackLabel.text = "Log Saved Successfully"
+		
+		#Save Database if Android
+		if(DB.isAndroid):
+			DB.saveToSAF()
 
+####
 
 func _on_query_ride_button_down() -> void:
 	DB.localPersistance["logID"] = logID
 	FS.functionScene(DB.queryRideScene)
 
+####
 
 func _on_cancel_button_button_down() -> void:
 	$deleteLogConfPannel.visible = false
 
+####
+
 func _on_delete_log_button_down() -> void:
 	$deleteLogConfPannel.visible = true
+
+####
 
 func _on_delete_button_button_down() -> void:
 	#Deletes the currently selected log
@@ -249,3 +259,7 @@ func _on_delete_button_button_down() -> void:
 		$feedbackLabel.visible = true
 		$feedbackLabel.add_theme_color_override("font_color", Color(0,255,0))
 		$feedbackLabel.text = "Log Deleted Successfully"
+		
+		#Save Database if Android
+		if(DB.isAndroid):
+			DB.saveToSAF()

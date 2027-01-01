@@ -83,4 +83,6 @@ func _on_add_ride_button_button_down() -> void:
 		
 		feedBackLabel("Added Ride to DB", Color.GREEN)
 		
-	pass
+		#Save Database if Android
+		if(DB.isAndroid):
+			DB.saveToSAF()

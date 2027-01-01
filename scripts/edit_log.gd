@@ -7,6 +7,7 @@ var DT : Dictionary #Date and time from the log
 @onready var queryRide = $VBoxContainer/queryRide
 @onready var logNotes = $VBoxContainer/logNotes
 @onready var saveLog = $VBoxContainer/saveLog
+@onready var deleteLog = $VBoxContainer/deleteLog
 @onready var monthSel = $VBoxContainer/HBoxContainer/month
 @onready var daySel = $VBoxContainer/HBoxContainer/day
 @onready var hourSel = $VBoxContainer/HBoxContainer/hour
@@ -49,6 +50,7 @@ func enableDisableFields(toggle : bool):
 		daySel.editable = true
 		hourSel.editable = true
 		minuteSel.editable = true
+		deleteLog.disabled = false
 	else:
 		#Can NOT edit
 		logNotes.editable = false
@@ -58,6 +60,7 @@ func enableDisableFields(toggle : bool):
 		daySel.editable = false
 		hourSel.editable = false
 		minuteSel.editable = false
+		deleteLog.disabled = true
 
 ###
 
@@ -214,3 +217,35 @@ func _on_save_log_button_down() -> void:
 func _on_query_ride_button_down() -> void:
 	DB.localPersistance["logID"] = logID
 	FS.functionScene(DB.queryRideScene)
+
+
+func _on_cancel_button_button_down() -> void:
+	$deleteLogConfPannel.visible = false
+
+func _on_delete_log_button_down() -> void:
+	$deleteLogConfPannel.visible = true
+
+func _on_delete_button_button_down() -> void:
+	#Deletes the currently selected log
+	
+	if(logID == -1):
+		push_warning("Trying to delete logID of value -1")
+		return
+	
+	
+	var query = "
+	DELETE FROM RCLog
+	WHERE id = {0}
+	".format([str(logID)])
+	
+	if(!DB.db.query(query)):
+		printerr("ERR on log delete query")
+	else:
+		enableDisableFields(false)
+		
+		#Close Confirmation Window
+		$deleteLogConfPannel.visible = false
+		
+		$feedbackLabel.visible = true
+		$feedbackLabel.add_theme_color_override("font_color", Color(0,255,0))
+		$feedbackLabel.text = "Log Deleted Successfully"

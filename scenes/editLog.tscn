@@ -5,6 +5,18 @@
 [ext_resource type="PackedScene" uid="uid://dn2tbrq2xqlqh" path="res://packedScenes/title.tscn" id="2_uj28c"]
 [ext_resource type="PackedScene" uid="uid://dmukv733587xw" path="res://packedScenes/backButton.tscn" id="3_kqtpk"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kqtpk"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0.78431374)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [node name="EditLog" type="Control" unique_id=1926314372]
 layout_mode = 3
 anchors_preset = 15
@@ -60,6 +72,19 @@ anchor_bottom = 0.9
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 16
+
+[node name="saveLog" type="Button" parent="VBoxContainer" unique_id=2062514969]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+theme_override_font_sizes/font_size = 20
+disabled = true
+text = "Save Log"
+text_overrun_behavior = 3
+clip_text = true
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=878985499]
+layout_mode = 2
 
 [node name="queryRide" type="Button" parent="VBoxContainer" unique_id=1472209968]
 layout_mode = 2
@@ -141,19 +166,69 @@ placeholder_text = "Notes"
 editable = false
 wrap_mode = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=878985499]
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=242749432]
 layout_mode = 2
 
-[node name="saveLog" type="Button" parent="VBoxContainer" unique_id=2062514969]
+[node name="deleteLog" type="Button" parent="VBoxContainer" unique_id=32995303]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.1
 theme_override_font_sizes/font_size = 20
 disabled = true
-text = "Save Log"
+text = "Delete Log"
 text_overrun_behavior = 3
 clip_text = true
 
+[node name="deleteLogConfPannel" type="Panel" parent="." unique_id=1319264420]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.35
+anchor_right = 0.9
+anchor_bottom = 0.65
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kqtpk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="deleteLogConfPannel" unique_id=362446442]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="Label" type="Label" parent="deleteLogConfPannel/VBoxContainer" unique_id=2015413468]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "Are you sure that you want to delete this log? Data will be deleted and cannot be recovered."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="deleteLogConfPannel/VBoxContainer" unique_id=115101508]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="deleteButton" type="Button" parent="deleteLogConfPannel/VBoxContainer/HBoxContainer" unique_id=1921422711]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Delete Log"
+
+[node name="cancelButton" type="Button" parent="deleteLogConfPannel/VBoxContainer/HBoxContainer" unique_id=1564286175]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Cancel"
+
 [connection signal="button_down" from="queryLog" to="." method="_on_query_log_button_down"]
-[connection signal="button_down" from="VBoxContainer/queryRide" to="." method="_on_query_ride_button_down"]
 [connection signal="button_down" from="VBoxContainer/saveLog" to="." method="_on_save_log_button_down"]
+[connection signal="button_down" from="VBoxContainer/queryRide" to="." method="_on_query_ride_button_down"]
+[connection signal="button_down" from="VBoxContainer/deleteLog" to="." method="_on_delete_log_button_down"]
+[connection signal="button_down" from="deleteLogConfPannel/VBoxContainer/HBoxContainer/deleteButton" to="." method="_on_delete_button_button_down"]
+[connection signal="button_down" from="deleteLogConfPannel/VBoxContainer/HBoxContainer/cancelButton" to="." method="_on_cancel_button_button_down"]

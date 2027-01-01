@@ -180,6 +180,7 @@ text_overrun_behavior = 3
 clip_text = true
 
 [node name="deleteLogConfPannel" type="Panel" parent="." unique_id=1319264420]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1

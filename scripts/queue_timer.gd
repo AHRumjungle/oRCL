@@ -30,11 +30,11 @@ func _ready() -> void:
 		printerr("No Persistant Object")
 		return
 	
+	updateControlButtons()
 	
 	if DB.persistant.has(stateKey):
 		
 		updateTimeWaitedColor(timeWaitedColorState[int(DB.persistant[stateKey])])
-		updateControlButtons()
 		
 		if(DB.persistant[stateKey] == 0):
 			queueStats()
@@ -260,8 +260,8 @@ func updateControlButtons() -> void:
 	if(DB.persistant.has(stateKey)):
 		state = DB.persistant[stateKey]
 	else:
-		return
-		#Don't think it is possible to get here
+		#Possible if fresh app start + No interaction with the timer tool
+		state = 0 #Just default to this
 	
 	
 	if(state == 0):
